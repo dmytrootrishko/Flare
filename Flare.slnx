@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Flare.Core/Flare.Core.csproj" />
+  <Project Path="Flare.Telegram/Flare.Telegram.csproj" />
+  <Project Path="Flare.Wpf/Flare.Wpf.csproj" />
+</Solution>
