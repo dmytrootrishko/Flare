@@ -333,7 +333,10 @@ public sealed class CrashReporter
 		if (!Directory.Exists(Options.ReportDirectory))
 			return [];
 
-		return Directory.GetFiles(Options.ReportDirectory, "*" + ext);
+		return Directory.GetFiles(Options.ReportDirectory, "*" + ext)
+			.Where(f => f.EndsWith(ext, StringComparison.OrdinalIgnoreCase))
+			.Order(StringComparer.Ordinal)
+			.ToArray();
 	}
 
 	private void ReleaseLease(string leased, string path)
