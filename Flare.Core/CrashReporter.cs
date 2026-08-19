@@ -15,9 +15,9 @@ public sealed class CrashReporter
 
 	private static CrashReporter? _instance = null;
 	private static bool _globalHandlersInitialized = false;
+	private static readonly Lock gate = new();
+	private static readonly SemaphoreSlim flushGate = new(1, 1);
 
-	private readonly Lock gate = new();
-	private readonly SemaphoreSlim flushGate = new(1, 1);
 	private readonly Queue<string> breadcrumbs = new();
 
 	public CrashReporter(CrashReporterOptions options)
