@@ -16,7 +16,7 @@ public static class WpfCrashReporterExtensions
 		return options;
 	}
 
-	public static CrashReporter InitializeWpfHandlers(this CrashReporter reporter, Application? app = null)
+	public static CrashReporter InitializeWpfHandlers(this CrashReporter reporter, Application? app = null, bool shutdownAfterReport = true)
 	{
 		ArgumentNullException.ThrowIfNull(reporter);
 
@@ -35,6 +35,9 @@ public static class WpfCrashReporterExtensions
 		{
 			e.Handled = true;
 			Report(reporter, e.Exception);
+
+			if (shutdownAfterReport)
+				app.Shutdown(1);
 		};
 
 		return reporter;
