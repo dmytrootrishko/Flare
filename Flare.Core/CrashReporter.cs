@@ -11,7 +11,7 @@ public sealed class CrashReporter
 	private const string ReportExt = ".txt";
 	private const string SendingExt = ".sending";
 	private const int HeadlineMaxLength = 256;
-	private static readonly TimeSpan LeaseTimeout = TimeSpan.FromMinutes(1);
+	private static readonly TimeSpan LeaseTimeout = TimeSpan.FromMinutes(5);
 
 	private static CrashReporter? _instance = null;
 	private static bool _globalHandlersInitialized = false;
