@@ -104,7 +104,7 @@ public sealed class TelegramTransport : IReportTransport, IDisposable
 		if (char.IsHighSurrogate(value[cut - 1]))
 			cut--;
 
-		return string.Concat(value.AsSpan(0, cut - 4), "...");
+		return string.Concat(value.AsSpan(0, cut), "...");
 	}
 
 	private static bool IsTransient(Exception exception) => exception switch
