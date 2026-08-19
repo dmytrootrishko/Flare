@@ -55,12 +55,12 @@ public sealed class CrashReporter
 		AppDomain.CurrentDomain.UnhandledException += (s, e) =>
 		{
 			if (e.ExceptionObject is Exception exception)
-				Instance.Capture(exception);
+				Capture(exception);
 		};
 
 		TaskScheduler.UnobservedTaskException += (s, e) =>
 		{
-			Instance.Capture(e.Exception);
+			Capture(e.Exception);
 			e.SetObserved();
 		};
 
