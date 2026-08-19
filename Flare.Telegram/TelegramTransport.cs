@@ -99,7 +99,12 @@ public sealed class TelegramTransport : IReportTransport, IDisposable
 		if (value.Length <= maxLength)
 			return value;
 
-		return string.Concat(value.AsSpan(0, maxLength - 4), "...");
+		var cut = maxLength - 3;
+
+		if (char.IsHighSurrogate(value[cut - 1]))
+			cut--;
+
+		return string.Concat(value.AsSpan(0, cut - 4), "...");
 	}
 
 	private static bool IsTransient(Exception exception) => exception switch
