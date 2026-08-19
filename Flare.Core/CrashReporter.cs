@@ -116,7 +116,7 @@ public sealed class CrashReporter
 		}
 		catch (Exception e)
 		{
-			Log("Failed to store crash report", e);
+			Log("Failed to build crash report", e);
 			return false;
 		}
 
