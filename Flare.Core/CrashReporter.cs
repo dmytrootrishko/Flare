@@ -72,7 +72,7 @@ public sealed class CrashReporter
 		if (string.IsNullOrWhiteSpace(message) || Options.MaxBreadcrumbs == 0)
 			return;
 
-		var line = DateTime.Now.ToString("HH:mm:ss") + " " + message;
+		var line = DateTime.Now.ToString("HH:mm:ss", CultureInfo.InvariantCulture) + " " + message;
 
 		lock (gate)
 		{
