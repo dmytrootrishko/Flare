@@ -184,6 +184,7 @@ public sealed class CrashReporter
 				try
 				{
 					File.Move(file, sendingFile);
+					File.SetLastWriteTime(sendingFile, DateTime.Now);
 				}
 				catch (Exception e) when (e is IOException or UnauthorizedAccessException)
 				{
