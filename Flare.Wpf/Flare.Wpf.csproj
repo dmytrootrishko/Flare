@@ -5,7 +5,26 @@
     <Nullable>enable</Nullable>
     <UseWPF>true</UseWPF>
     <ImplicitUsings>enable</ImplicitUsings>
+    <PackageId>DOtrishko.Flare.Wpf</PackageId>
+    <Title>Flare.Wpf</Title>
+    <Authors>Dmytro Otrishko</Authors>
+    <PackageProjectUrl>https://github.com/dmytrootrishko/Flare</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/dmytrootrishko/Flare</RepositoryUrl>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\icon.png">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+    <None Include="..\LICENSE">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Flare.Core\Flare.Core.csproj" />
