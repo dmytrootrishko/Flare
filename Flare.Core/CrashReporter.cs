@@ -408,10 +408,10 @@ public sealed class CrashReporter
 		}
 	}
 
-	private static string NewFileName()
+	private string NewFileName()
 	{
 		var stamp = DateTime.UtcNow.ToString("yyyyMMdd'T'HHmmssfff", CultureInfo.InvariantCulture);
-		return $"{stamp}-{Guid.NewGuid().ToString("N")[..8]}{ReportExt}";
+		return $"{Options.ApplicationName}-{stamp}-{Guid.NewGuid().ToString("N")[..8]}{ReportExt}";
 	}
 
 	private static string GetOSVersion()
