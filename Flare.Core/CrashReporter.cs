@@ -12,6 +12,7 @@ public sealed class CrashReporter
 	private const string SendingExt = ".sending";
 	private const int HeadlineMaxLength = 256;
 	private static readonly TimeSpan LeaseTimeout = TimeSpan.FromMinutes(5);
+	private static readonly string FlareVersion = Safe(() => VersionOf(typeof(CrashReporter).Assembly));
 
 	private static CrashReporter? _instance = null;
 	private static bool _globalHandlersInitialized = false;
@@ -250,6 +251,13 @@ public sealed class CrashReporter
 		Line(summary, "OS", Safe(() => GetOSVersion()));
 		Line(summary, "Runtime", Safe(() => RuntimeInformation.FrameworkDescription));
 
+		if (Options.IncludeFlareVersion)
+		{
+			Line(summary, "Flare", FlareVersion);
+			Line(summary, "Transport", GetComponentVersion(Options.Transport));
+			Line(summary, "Dialog", GetComponentVersion(Options.Dialog));
+		}
+
 		if (Options.IncludeCultureInfo)
 			Line(summary, "Culture", Safe(() => CultureInfo.CurrentCulture.Name));
 
@@ -457,5 +465,31 @@ public sealed class CrashReporter
 		}
 
 		return build >= 22000 ? "Microsoft Windows 11" : "Microsoft Windows 10";
+	}
+
+	private static string VersionOf(Assembly assembly)
+	{
+		string? informationalVersion = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
+
+		if (string.IsNullOrEmpty(informationalVersion))
+			return assembly.GetName().Version?.ToString() ?? "unknown";
+
+		int separator = informationalVersion.IndexOf('+');
+		if (separator < 0)
+			return informationalVersion;
+		else
+			return informationalVersion[..separator];
+	}
+
+	private static string GetComponentVersion(object? obj)
+	{
+		if (obj is null)
+			return "none";
+
+		return Safe(() =>
+		{
+			Type type = obj.GetType();
+			return $"{type.Name} ({type.Assembly.GetName().Name} {VersionOf(type.Assembly)})";
+		});
 	}
 }
