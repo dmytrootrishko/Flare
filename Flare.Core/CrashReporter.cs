@@ -247,7 +247,7 @@ public sealed class CrashReporter
 		Line(summary, "Application", Options.ApplicationName);
 		Line(summary, "Version", version);
 		Line(summary, "Timestamp", timestamp);
-		Line(summary, "OS", Safe(() => RuntimeInformation.OSDescription));
+		Line(summary, "OS", Safe(() => GetOSVersion()));
 		Line(summary, "Runtime", Safe(() => RuntimeInformation.FrameworkDescription));
 
 		if (Options.IncludeCultureInfo)
@@ -412,5 +412,50 @@ public sealed class CrashReporter
 	{
 		var stamp = DateTime.UtcNow.ToString("yyyyMMdd'T'HHmmssfff", CultureInfo.InvariantCulture);
 		return $"{stamp}-{Guid.NewGuid().ToString("N")[..8]}{ReportExt}";
+	}
+
+	private static string GetOSVersion()
+	{
+		if (OperatingSystem.IsWindows())
+			return GetWindowsVersion();
+		return RuntimeInformation.OSDescription;
+	}
+
+	private const string RegPath = @"SOFTWARE\Microsoft\Windows NT\CurrentVersion";
+
+	[System.Runtime.Versioning.SupportedOSPlatform("windows")]
+	private static string GetWindowsVersion()
+	{
+		using var key = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(RegPath);
+
+		var v = Environment.OSVersion.Version;
+		int ubr = key?.GetValue("UBR") as int? ?? 0;
+
+		string name = GetProductName(key, v.Build);
+
+		string? release = key?.GetValue("DisplayVersion") as string
+					   ?? key?.GetValue("ReleaseId") as string;
+
+		string version = $"{v.Major}.{v.Minor}.{v.Build}.{ubr}";
+
+		return string.IsNullOrEmpty(release)
+			? $"{name} [{version}]"
+			: $"{name} {release} [{version}]";
+	}
+
+	[System.Runtime.Versioning.SupportedOSPlatform("windows")]
+	private static string GetProductName(Microsoft.Win32.RegistryKey? key, int build)
+	{
+		var installationType = key?.GetValue("InstallationType") as string;
+		bool isClient = installationType is null ||
+						installationType.Equals("Client", StringComparison.OrdinalIgnoreCase);
+
+		if (!isClient)
+		{
+			var product = key?.GetValue("ProductName") as string;
+			return product is null ? "Microsoft Windows Server" : $"Microsoft {product}";
+		}
+
+		return build >= 22000 ? "Microsoft Windows 11" : "Microsoft Windows 10";
 	}
 }
