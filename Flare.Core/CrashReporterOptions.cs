@@ -27,6 +27,7 @@ public sealed class CrashReporterOptions
 	public int MaxBreadcrumbs { get; set; } = 24;
 	public bool IncludeMachineName { get; set; } = true;
 	public bool IncludeUserName { get; set; } = true;
+	public bool IncludeCultureInfo { get; set; } = true;
 	public IDictionary<string, string> Context { get; } = new Dictionary<string, string>();
 	public Action<string, Exception?>? OnInnerError { get; set; } = null;
 

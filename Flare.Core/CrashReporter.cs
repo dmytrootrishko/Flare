@@ -249,7 +249,9 @@ public sealed class CrashReporter
 		Line(summary, "Timestamp", timestamp);
 		Line(summary, "OS", Safe(() => RuntimeInformation.OSDescription));
 		Line(summary, "Runtime", Safe(() => RuntimeInformation.FrameworkDescription));
-		Line(summary, "Culture", Safe(() => CultureInfo.CurrentCulture.Name));
+
+		if (Options.IncludeCultureInfo)
+			Line(summary, "Culture", Safe(() => CultureInfo.CurrentCulture.Name));
 
 		if (Options.IncludeMachineName)
 			Line(summary, "Machine", Safe(() => Environment.MachineName));
