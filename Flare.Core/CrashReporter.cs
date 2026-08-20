@@ -272,20 +272,19 @@ public sealed class CrashReporter
 		foreach (var pair in context)
 			Line(summary, pair.Key, pair.Value);
 
-		Line(summary, "Exception", Headline(exception));
+		Line(summary, "\nException", Headline(exception));
 
 		var details = new StringBuilder(2048);
-		details.Append(Options.ApplicationName).Append(' ').Append(version)
-			   .Append("  —  ").AppendLine(timestamp);
 
 		if (trail.Length > 0)
 		{
-			details.AppendLine().AppendLine("---------- Breadcrumbs ----------");
+			details.AppendLine("---------- Breadcrumbs ----------");
 			foreach (var item in trail)
 				details.AppendLine(item);
+			details.AppendLine();
 		}
 
-		details.AppendLine().AppendLine("---------- Exception ----------");
+		details.AppendLine("---------- Exception ----------");
 
 		try
 		{

@@ -22,7 +22,7 @@ public class CrashReport
 			return this;
 		else
 		{
-			string newSummary = $"{Summary}\n{UserCommentSplitter}\n{comment.Trim()}";
+			string newSummary = $"{Summary}\n\n{UserCommentSplitter}\n{comment.Trim()}";
 			return new CrashReport(newSummary, Details, FileName);
 		}
 	}
