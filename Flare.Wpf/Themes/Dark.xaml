@@ -1,0 +1,32 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <sys:Boolean x:Key="Flare.IsDark">True</sys:Boolean>
+
+    <FontFamily x:Key="Flare.FontFamily">Segoe UI</FontFamily>
+    <sys:Double x:Key="Flare.FontSize">13</sys:Double>
+    <sys:Double x:Key="Flare.FontSize.Header">18</sys:Double>
+
+    <!--  Поверхности  -->
+    <SolidColorBrush x:Key="Flare.Brush.Background" Color="#FF1E1E20" />
+    <SolidColorBrush x:Key="Flare.Brush.Surface" Color="#FF26262A" />
+    <SolidColorBrush x:Key="Flare.Brush.Border" Color="#FF4A4A52" />
+
+    <!--  Текст  -->
+    <SolidColorBrush x:Key="Flare.Brush.Foreground" Color="#FFECECF0" />
+    <SolidColorBrush x:Key="Flare.Brush.ForegroundSecondary" Color="#FFA3A3AD" />
+    <SolidColorBrush x:Key="Flare.Brush.Caret" Color="#FFECECF0" />
+    <SolidColorBrush x:Key="Flare.Brush.Selection" Color="#FF7C4DFF" />
+
+    <!--  Акцент  -->
+    <SolidColorBrush x:Key="Flare.Brush.Accent" Color="#FF7C4DFF" />
+    <SolidColorBrush x:Key="Flare.Brush.AccentHover" Color="#FF9A78FF" />
+    <SolidColorBrush x:Key="Flare.Brush.OnAccent" Color="#FFFFFFFF" />
+
+    <!--  Кнопки  -->
+    <SolidColorBrush x:Key="Flare.Brush.FlatForeground" Color="#FFC4B0FF" />
+    <SolidColorBrush x:Key="Flare.Brush.FlatHoverBackground" Color="#207C4DFF" />
+
+</ResourceDictionary>

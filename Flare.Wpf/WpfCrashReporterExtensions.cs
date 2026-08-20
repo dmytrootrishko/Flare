@@ -16,6 +16,17 @@ public static class WpfCrashReporterExtensions
 		return options;
 	}
 
+	public static CrashReporterOptions UseWpfDialog(this CrashReporterOptions options, Action<WpfDialogOptions>? configure)
+	{
+		ArgumentNullException.ThrowIfNull(options);
+
+		var dialogOptions = new WpfDialogOptions();
+		configure?.Invoke(dialogOptions);
+		options.Dialog = new WpfCrashDialog(dialogOptions);
+
+		return options;
+	}
+
 	public static CrashReporter InitializeWpfHandlers(this CrashReporter reporter, Application? app = null, bool shutdownAfterReport = true)
 	{
 		ArgumentNullException.ThrowIfNull(reporter);

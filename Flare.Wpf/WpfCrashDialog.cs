@@ -7,6 +7,16 @@ namespace Flare.Wpf;
 
 public sealed class WpfCrashDialog : ICrashDialog
 {
+	public WpfCrashDialog() : this(new()) { }
+
+	public WpfCrashDialog(WpfDialogOptions options)
+	{
+		ArgumentNullException.ThrowIfNull(options);
+		Options = options;
+	}
+
+	public WpfDialogOptions Options { get; init; }
+
 	public Task<UserDecision> AskAsync(CrashReport report, CancellationToken cancellationToken)
 	{
 		var dispatcher = Application.Current?.Dispatcher ?? Dispatcher.CurrentDispatcher;
@@ -17,9 +27,9 @@ public sealed class WpfCrashDialog : ICrashDialog
 		return dispatcher.InvokeAsync(() => Ask(report), DispatcherPriority.Send, cancellationToken).Task;
 	}
 
-	private static UserDecision Ask(CrashReport report)
+	private UserDecision Ask(CrashReport report)
 	{
-		var window = new CrashReportDialog(report) { Owner = FindOwner() };
+		var window = new CrashReportDialog(report, Options) { Owner = FindOwner() };
 		window.ShowDialog();
 		return window.Decision;
 	}

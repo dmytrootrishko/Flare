@@ -13,11 +13,15 @@ public partial class CrashReportDialog : Window
 	private string _comment = "";
 	private bool _showingReport = false;
 
-	public CrashReportDialog(CrashReport report)
+	public CrashReportDialog(CrashReport report) : this(report, new()) { }
+
+	public CrashReportDialog(CrashReport report, WpfDialogOptions options)
 	{
 		ArgumentNullException.ThrowIfNull(report);
+		ArgumentNullException.ThrowIfNull(options);
 		InitializeComponent();
 		_report = report;
+		FlareTheme.Apply(this, options);
 		Loaded += (_, _) => TextArea.Focus();
 	}
 

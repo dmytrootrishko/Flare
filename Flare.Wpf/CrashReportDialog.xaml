@@ -15,116 +15,13 @@
     KeyDown="Window_KeyDown"
     WindowStartupLocation="CenterOwner"
     mc:Ignorable="d">
+
     <Window.Resources>
         <ResourceDictionary>
-            <SolidColorBrush x:Key="AccentBrush" Color="#FF6200EE" />
-            <SolidColorBrush x:Key="AccentPressedBrush" Color="#FF3700B3" />
-
-            <Style x:Key="RaisedButtonStyle" TargetType="Button">
-                <Setter Property="Background" Value="{StaticResource AccentBrush}" />
-                <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
-                <Setter Property="Foreground" Value="White" />
-                <Setter Property="Cursor" Value="Hand" />
-                <Setter Property="FontWeight" Value="Medium" />
-                <Setter Property="FontSize" Value="14" />
-                <Setter Property="BorderThickness" Value="1" />
-                <Setter Property="HorizontalContentAlignment" Value="Center" />
-                <Setter Property="VerticalContentAlignment" Value="Center" />
-                <Setter Property="Padding" Value="16,4,16,4" />
-                <Setter Property="Height" Value="32" />
-                <Setter Property="Template">
-                    <Setter.Value>
-                        <ControlTemplate TargetType="Button">
-                            <Border
-                                x:Name="border"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="2">
-                                <ContentPresenter
-                                    Margin="{TemplateBinding Padding}"
-                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
-                            </Border>
-                            <ControlTemplate.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="border" Property="Background" Value="{StaticResource AccentPressedBrush}" />
-                                </Trigger>
-                                <Trigger Property="IsEnabled" Value="False">
-                                    <Setter Property="Opacity" Value="0.38" />
-                                </Trigger>
-                            </ControlTemplate.Triggers>
-                        </ControlTemplate>
-                    </Setter.Value>
-                </Setter>
-            </Style>
-
-            <Style
-                x:Key="FlatButtonStyle"
-                BasedOn="{StaticResource RaisedButtonStyle}"
-                TargetType="Button">
-                <Setter Property="Background" Value="Transparent" />
-                <Setter Property="BorderBrush" Value="Transparent" />
-                <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
-                <Setter Property="Template">
-                    <Setter.Value>
-                        <ControlTemplate TargetType="Button">
-                            <Border
-                                x:Name="border"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="1"
-                                CornerRadius="2">
-                                <ContentPresenter
-                                    Margin="{TemplateBinding Padding}"
-                                    HorizontalAlignment="Center"
-                                    VerticalAlignment="Center" />
-                            </Border>
-                            <ControlTemplate.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
-                                </Trigger>
-                                <Trigger Property="IsEnabled" Value="False">
-                                    <Setter Property="Opacity" Value="0.38" />
-                                </Trigger>
-                            </ControlTemplate.Triggers>
-                        </ControlTemplate>
-                    </Setter.Value>
-                </Setter>
-            </Style>
-
-            <Style x:Key="OutlinedTextBoxStyle" TargetType="{x:Type TextBox}">
-                <Setter Property="Background" Value="Transparent" />
-                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" />
-                <Setter Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.ControlDarkBrushKey}}" />
-                <Setter Property="BorderThickness" Value="1" />
-                <Setter Property="VerticalContentAlignment" Value="Top" />
-                <Setter Property="Template">
-                    <Setter.Value>
-                        <ControlTemplate TargetType="{x:Type TextBox}">
-                            <Grid>
-                                <Border
-                                    Background="{TemplateBinding Background}"
-                                    BorderBrush="{TemplateBinding BorderBrush}"
-                                    BorderThickness="{TemplateBinding BorderThickness}"
-                                    CornerRadius="4" />
-                                <ScrollViewer
-                                    x:Name="PART_ContentHost"
-                                    Margin="5"
-                                    Focusable="False"
-                                    HorizontalScrollBarVisibility="Auto"
-                                    VerticalScrollBarVisibility="Auto" />
-                            </Grid>
-                            <ControlTemplate.Triggers>
-                                <Trigger Property="IsKeyboardFocused" Value="True">
-                                    <Setter Property="BorderBrush" Value="{StaticResource AccentPressedBrush}" />
-                                    <Setter Property="BorderThickness" Value="2" />
-                                </Trigger>
-                            </ControlTemplate.Triggers>
-                        </ControlTemplate>
-                    </Setter.Value>
-                </Setter>
-            </Style>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/Flare.Wpf;component/Themes/Light.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/Flare.Wpf;component/Themes/Controls.xaml" />
+            </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Window.Resources>
 
@@ -133,17 +30,14 @@
             x:Name="HeaderTextBlock"
             Margin="10,10,10,0"
             DockPanel.Dock="Top"
-            FontSize="18"
-            FontWeight="Bold"
-            Text="Возникла исключительная ситуация!"
-            TextWrapping="Wrap" />
+            Style="{DynamicResource Flare.HeaderTextStyle}"
+            Text="Возникла исключительная ситуация!" />
         <TextBlock
             x:Name="PromptTextBlock"
             Margin="10,6,10,8"
             DockPanel.Dock="Top"
-            FontSize="13"
-            Text="Опишите вкратце ваши действия - это поможет сделать работу приложения стабильнее"
-            TextWrapping="Wrap" />
+            Style="{DynamicResource Flare.PromptTextStyle}"
+            Text="Опишите вкратце ваши действия - это поможет сделать работу приложения стабильнее" />
 
         <Grid Margin="6" DockPanel.Dock="Bottom">
             <Grid.ColumnDefinitions>
@@ -159,7 +53,7 @@
                 HorizontalAlignment="Left"
                 Click="ShowReportButton_Click"
                 Content="Показать отчёт"
-                Style="{StaticResource FlatButtonStyle}" />
+                Style="{DynamicResource Flare.FlatButtonStyle}" />
             <Button
                 x:Name="BackButton"
                 Grid.Column="0"
@@ -167,7 +61,7 @@
                 HorizontalAlignment="Left"
                 Click="BackButton_Click"
                 Content="Назад"
-                Style="{StaticResource FlatButtonStyle}"
+                Style="{DynamicResource Flare.FlatButtonStyle}"
                 Visibility="Collapsed" />
             <Button
                 x:Name="DeclineButton"
@@ -175,7 +69,7 @@
                 Margin="4"
                 Click="DeclineButton_Click"
                 Content="Не отправлять"
-                Style="{StaticResource FlatButtonStyle}" />
+                Style="{DynamicResource Flare.FlatButtonStyle}" />
             <Button
                 x:Name="SendButton"
                 Grid.Column="2"
@@ -183,15 +77,14 @@
                 Click="SendButton_Click"
                 Content="Отправить"
                 IsDefault="True"
-                Style="{StaticResource RaisedButtonStyle}" />
+                Style="{DynamicResource Flare.RaisedButtonStyle}" />
         </Grid>
 
         <TextBox
             x:Name="TextArea"
             Margin="10,0"
             AcceptsReturn="True"
-            FontSize="13"
-            Style="{StaticResource OutlinedTextBoxStyle}"
+            Style="{DynamicResource Flare.TextBoxStyle}"
             TextWrapping="Wrap" />
     </DockPanel>
 </Window>
