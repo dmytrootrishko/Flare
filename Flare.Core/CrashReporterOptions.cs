@@ -25,6 +25,7 @@ public sealed class CrashReporterOptions
 
 	public int MaxStoredReports { get; set; } = 24;
 	public int MaxBreadcrumbs { get; set; } = 24;
+	public bool IsWriteTimestampToBreadcrumbs { get; set; } = true;
 	public bool IncludeMachineName { get; set; } = true;
 	public bool IncludeUserName { get; set; } = true;
 	public bool IncludeCultureInfo { get; set; } = true;
