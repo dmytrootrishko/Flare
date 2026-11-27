@@ -13,17 +13,9 @@
     d:DesignHeight="360"
     d:DesignWidth="620"
     KeyDown="Window_KeyDown"
+    Style="{DynamicResource Flare.WindowStyle}"
     WindowStartupLocation="CenterOwner"
     mc:Ignorable="d">
-
-    <Window.Resources>
-        <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="pack://application:,,,/Flare.Wpf;component/Themes/Light.xaml" />
-                <ResourceDictionary Source="pack://application:,,,/Flare.Wpf;component/Themes/Controls.xaml" />
-            </ResourceDictionary.MergedDictionaries>
-        </ResourceDictionary>
-    </Window.Resources>
 
     <DockPanel LastChildFill="True">
         <TextBlock
